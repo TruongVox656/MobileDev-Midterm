@@ -9,16 +9,14 @@ public class Seat {
     private String id;
     private String rowLabel;
     private int columnIndex;
-    private double price;
     private SeatType type;
     private SeatStatus status;
     private RectF bounds;
 
-    public Seat(String id, String rowLabel, int columnIndex, double price, SeatType type, SeatStatus status, RectF bounds) {
+    public Seat(String id, String rowLabel, int columnIndex, SeatType type, SeatStatus status, RectF bounds) {
         this.id = id;
         this.rowLabel = rowLabel;
         this.columnIndex = columnIndex;
-        this.price = price;
         this.type = type;
         this.status = status;
         this.bounds = bounds;
@@ -46,14 +44,6 @@ public class Seat {
 
     public void setColumnIndex(int columnIndex) {
         this.columnIndex = columnIndex;
-    }
-
-    public double getPrice() {
-        return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
     }
 
     public SeatType getType() {

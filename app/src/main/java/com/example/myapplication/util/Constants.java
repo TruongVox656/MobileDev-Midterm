@@ -6,9 +6,4 @@ package com.example.myapplication.util;
 public class Constants {
     public static final float MIN_ZOOM_SCALE = 0.5f;
     public static final float MAX_ZOOM_SCALE = 3.0f;
-
-    // Giá ghế tham chiếu (VND)
-    public static final double PRICE_STANDARD = 80000.0;
-    public static final double PRICE_VIP = 110000.0;
-    public static final double PRICE_SWEETBOX = 180000.0;
 }

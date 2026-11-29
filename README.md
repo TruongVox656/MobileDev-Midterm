@@ -18,11 +18,10 @@
 - **Ghế đôi (Sweetbox Seat):** Hàng ghế đôi nằm ở vị trí cuối phòng chiếu.
 - **Quy mô:** Từ 150 đến 250 đối tượng trên một bề mặt Canvas duy nhất.
 
-### Trạng thái trực quan của ghế (04 trạng thái):
+### Trạng thái trực quan của ghế (03 trạng thái):
 1. **Trống (Available):** Ghế có sẵn để chọn (Màu xám nhạt / Viền xám).
 2. **Đang chọn (Selected):** Ghế người dùng đang chọn (Màu xanh lam / Viền sáng).
-3. **Đã đặt (Booked):** Ghế đã có người đặt (Màu đỏ / Khóa chọn).
-4. **Bị khóa / Không khả dụng (Locked):** Ghế bảo trì hoặc dừng phục vụ (Màu tối / Gạch chéo).
+3. **Đã đặt / Không khả dụng (Unavailable):** Ghế đã được đặt hoặc bị khóa/bảo trì (Màu đỏ sẫm / Không thể chọn).
 
 ---
 
@@ -76,7 +75,7 @@ com.example.myapplication
 │   └── legend
 │       └── LegendItem.java              # Model bảng chú thích trạng thái
 └── util
-    └── Constants.java                   # Các hằng số tỷ lệ Zoom, giá vé, cấu hình
+    └── Constants.java                   # Các hằng số tỷ lệ Zoom và cấu hình
 ```
 
 ---
@@ -124,7 +123,7 @@ Khi người dùng chạm vào màn hình tại điểm $(x_{touch}, y_{touch})$
 - **Lưu trữ trạng thái:** ViewModel lưu trữ danh sách ghế chọn (`selectedSeatsLiveData`), điều kiện lọc (`filterTypeLiveData`, `filterStatusLiveData`) và vị trí góc nhìn.
 - **Xoay màn hình (Orientation Change):** Do dữ liệu được quản lý bởi `ViewModel`, danh sách ghế đã chọn và vị trí lọc không bị mất khi ứng dụng chuyển đổi giữa chế độ dọc (Portrait) và ngang (Landscape).
 - **Đồng bộ 2 chiều (Two-way Synchronization):**
-  - Khi chọn/bỏ chọn ghế trên Canvas $\rightarrow$ ViewModel cập nhật $\rightarrow$ Bottom Sheet tự động re-render danh sách và tính tổng tiền.
+  - Khi chọn/bỏ chọn ghế trên Canvas $\rightarrow$ ViewModel cập nhật $\rightarrow$ Bottom Sheet tự động re-render danh sách các ghế đã chọn.
   - Khi xóa/bỏ chọn mục ghế trên Bottom Sheet $\rightarrow$ ViewModel cập nhật $\rightarrow$ Canvas tự động đổi màu trạng thái ghế tương ứng.
 
 ---
@@ -151,7 +150,8 @@ Khi người dùng chạm vào màn hình tại điểm $(x_{touch}, y_{touch})$
 
 ## 10. Nhật Ký Sử Dụng AI Agent
 
-| Nhiệm vụ giao cho AI Agent | Kết quả do AI đề xuất | Kiểm tra & Điều chỉnh của Sinh viên |
-| :--- | :--- | :--- |
-| Phân tích đề bài Đề tài 2 (Sơ đồ rạp phim), đề xuất kiến trúc package và cấu trúc thư mục. | Đề xuất cấu trúc package MVVM tách biệt `data/model`, `data/repository`, `ui/canvas`, `ui/viewmodel`, `ui/bottomsheet`. | Kiểm tra sự phù hợp với quy định đề thi, duyệt cấu trúc thư mục không code và hoàn thiện `README.md`. |
-| Thêm file `.gitignore` và bổ sung các mẫu loại trừ cần thiết cho dự án Android Gradle. | Sinh file `.gitignore` loại trừ `.gradle/`, `build/`, `.idea/`, `*.apk`, `*.class`. | Xác nhận các tệp tạm thời không bị commit vào Git repository. |
+| AI Agent         | Nhiệm vụ giao cho AI Agent                                                                                                                                                                                                                                                                                        | Kết quả do AI đề xuất                                                      | Kiểm tra & Điều chỉnh của Sinh viên |
+|:-----------------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|:---------------------------------------------------------------------------| :--- |
+| Gemini 3.6 Flash | Phân tích đề bài Đề tài 2, đề xuất kiến trúc package và cấu trúc thư mục.                                                                                                                                                                                                                                         | Đề xuất cấu trúc package MVVM tách biệt data, ui, util.                    | Kiểm tra sự phù hợp với đề thi, duyệt cấu trúc thư mục không code và hoàn thiện README.md. |
+| Gemini 3.6 Flash | Bổ sung các mẫu loại trừ vào .gitignore                                                                                                                                                                                                                                                                           | Thêm vào tệp .gitignore loại trừ .gradle/, build/, .idea/, *.apk, *.class. | Xác nhận các tệp tạm thời không bị commit vào Git repository. |
+| Gemini 3.6 Flash | Gợi ý và hướng dẫn khởi tạo dữ liệu giả lập sơ đồ rạp phim lưới 13 hàng(A-M) x 10 cột, hàng A-E là ghế thường, F-L là hàng ghế VIP, hàng cuối là ghế đôi. Có 3 lối đi nằm 2 bên và giữa cột 5,6. Khởi tạo trạng thái mặc định là ghế trống, các ghế trong (hàng H-J, cột 4-7), C3, C4, ghế đôi M5-M6 đã được đặt. | Đề xuất thiết kế lớp `MockCinemaRepositoryImpl` mô hình hóa không gian rạp phim (`ScreenArea`, `AisleArea`, `Seat`), tính toán ma trận tọa độ thực (`RectF`) cho lưới 13x10, định nghĩa phân loại loại ghế và gán trạng thái khởi tạo. | Rà soát thuật toán phân bổ tọa độ không gian, xác minh tính chuẩn xác về hình học của ghế đôi Sweetbox trên hệ tọa độ World Canvas, kiểm thử độc lập cấu trúc dữ liệu và xác nhận biên dịch thành công. |
