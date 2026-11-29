@@ -120,15 +120,15 @@ public class CinemaCanvasView extends View {
         paintSeatStandardBorder.setStyle(Paint.Style.STROKE);
         paintSeatStandardBorder.setStrokeWidth(3.5f);
 
-        // 4. Viền ghế VIP: Màu ĐỎ (#DC2626)
+        // 4. Viền ghế VIP: Màu CAM (#F97316)
         paintSeatVipBorder = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paintSeatVipBorder.setColor(Color.parseColor("#DC2626"));
+        paintSeatVipBorder.setColor(Color.parseColor("#F97316"));
         paintSeatVipBorder.setStyle(Paint.Style.STROKE);
         paintSeatVipBorder.setStrokeWidth(3.5f);
 
-        // 5. Viền ghế đôi Sweetbox: Màu HỒNG (#EC4899)
+        // 5. Viền ghế đôi Sweetbox: Màu HỒNG (#FF85A2)
         paintSeatSweetboxBorder = new Paint(Paint.ANTI_ALIAS_FLAG);
-        paintSeatSweetboxBorder.setColor(Color.parseColor("#EC4899"));
+        paintSeatSweetboxBorder.setColor(Color.parseColor("#FF85A2"));
         paintSeatSweetboxBorder.setStyle(Paint.Style.STROKE);
         paintSeatSweetboxBorder.setStrokeWidth(3.5f);
 
@@ -335,15 +335,15 @@ public class CinemaCanvasView extends View {
             RectF bounds = seat.getBounds();
             if (bounds == null) continue;
 
-            // Kiểm tra bộ lọc
-            boolean matchesFilter = (filterType == null || seat.getType() == filterType)
-                    && (filterStatus == null || seat.getStatus() == filterStatus);
+            SeatStatus status = seat.getStatus();
+            SeatType type = seat.getType();
+
+            // Kiểm tra bộ lọc: nếu chọn lọc theo loại hoặc trạng thái, bất kỳ ghế nào (bao gồm Đã đặt hay Đang chọn) không thuộc nhóm bị lọc đều sẽ bị làm mờ (alpha = 60)
+            boolean matchesFilter = (filterType == null || type == filterType)
+                    && (filterStatus == null || status == filterStatus);
 
             // Đặt độ trong suốt (Alpha) dựa trên bộ lọc
             int alpha = matchesFilter ? 255 : 60;
-
-            SeatStatus status = seat.getStatus();
-            SeatType type = seat.getType();
 
             if (status == SeatStatus.SELECTED) {
                 // Ghế đang chọn: FULL XANH LÁ Emerald sáng (KHÔNG VẼ VIỀN)
@@ -351,12 +351,14 @@ public class CinemaCanvasView extends View {
                 canvas.drawRoundRect(bounds, 10f, 10f, paintSeatSelectedBg);
 
                 paintSeatText.setColor(Color.WHITE);
+                paintSeatText.setAlpha(alpha);
             } else if (status == SeatStatus.UNAVAILABLE) {
                 // Ghế đã đặt / không khả dụng: Tô màu XÁM SẪM đơn thuần (KHÔNG VẼ VIỀN)
                 paintSeatUnavailableBg.setAlpha(alpha);
                 canvas.drawRoundRect(bounds, 10f, 10f, paintSeatUnavailableBg);
 
                 paintSeatText.setColor(Color.WHITE);
+                paintSeatText.setAlpha(alpha);
             } else {
                 // Ghế trống (AVAILABLE): Bên trong màu TRẮNG, viền màu phân biệt theo loại ghế
                 paintSeatFillWhite.setAlpha(alpha);
@@ -364,9 +366,9 @@ public class CinemaCanvasView extends View {
 
                 Paint borderPaint;
                 if (type == SeatType.VIP) {
-                    borderPaint = paintSeatVipBorder; // Viền ĐỎ (#DC2626)
+                    borderPaint = paintSeatVipBorder; // Viền CAM (#F97316)
                 } else if (type == SeatType.SWEETBOX) {
-                    borderPaint = paintSeatSweetboxBorder; // Viền HỒNG (#EC4899)
+                    borderPaint = paintSeatSweetboxBorder; // Viền HỒNG (#FF85A2)
                 } else {
                     borderPaint = paintSeatStandardBorder; // Viền XANH NƯỚC (#0284C7)
                 }
@@ -375,10 +377,10 @@ public class CinemaCanvasView extends View {
                 canvas.drawRoundRect(bounds, 10f, 10f, borderPaint);
 
                 paintSeatText.setColor(Color.parseColor("#0F172A"));
+                paintSeatText.setAlpha(alpha);
             }
 
-            // Vẽ nhãn mã ghế (TextSize 24f - tăng 50%)
-            paintSeatText.setAlpha(alpha);
+            // Vẽ nhãn mã ghế
             float textY = bounds.centerY() - ((paintSeatText.descent() + paintSeatText.ascent()) / 2f);
             canvas.drawText(seat.getId(), bounds.centerX(), textY, paintSeatText);
         }

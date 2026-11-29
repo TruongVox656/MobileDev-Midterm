@@ -5,25 +5,100 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F8F9FA"
     tools:context=".MainActivity">
 
-    <com.example.myapplication.ui.canvas.CinemaCanvasView
-        android:id="@+id/cinemaCanvasView"
+    <!-- Thanh công cụ Lọc (Filter Toolbar) -->
+    <include
+        android:id="@+id/filterToolbar"
+        layout="@layout/layout_filter_toolbar"
         android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintBottom_toTopOf="@id/btnResetView"
+        android:layout_height="wrap_content"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <com.google.android.material.button.MaterialButton
+    <!-- Custom Canvas View -->
+    <com.example.myapplication.ui.canvas.CinemaCanvasView
+        android:id="@+id/cinemaCanvasView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomBar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/filterToolbar" />
+
+    <!-- Nút Reset View nổi -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
         android:id="@+id/btnResetView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        android:text="Reset View"
-        app:icon="@android:drawable/ic_menu_rotate"
-        app:layout_constraintBottom_toBottomOf="parent"
+        android:contentDescription="Reset View"
+        android:src="@android:drawable/ic_menu_rotate"
+        app:fabSize="normal"
+        app:layout_constraintBottom_toTopOf="@id/layoutBottomBar"
         app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Thanh tóm tắt dính sát đáy (Pinned Full-Width Bottom Bar) -->
+    <LinearLayout
+        android:id="@+id/layoutBottomBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="12dp"
+        android:paddingBottom="12dp"
+        android:gravity="center_vertical"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvMainSelectedCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Đã chọn 0 ghế"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="#0F172A" />
+
+            <TextView
+                android:id="@+id/tvMainSelectedSummary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chạm vào ghế để chọn"
+                android:textSize="13sp"
+                android:textColor="#64748B"
+                android:maxLines="1"
+                android:ellipsize="end" />
+
+        </LinearLayout>
+
+        <!-- Nút biểu tượng Vector Chevron > mở Bottom Sheet chi tiết -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnOpenBottomSheet"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:padding="0dp"
+            android:contentDescription="Xem chi tiết"
+            app:icon="@drawable/ic_chevron_right"
+            app:iconTint="#475569"
+            app:iconSize="22dp"
+            app:iconGravity="textStart"
+            android:backgroundTint="#F1F5F9"
+            app:cornerRadius="22dp" />
+
+    </LinearLayout>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
