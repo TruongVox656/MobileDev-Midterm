@@ -1,15 +1,29 @@
+# Android / Gradle build outputs
 *.iml
 .gradle
-/local.properties
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+
+# IDE files
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
 /.idea/workspace.xml
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
+/.idea/shelf
+/.idea/vcs.xml
+
+# OS generated files
 .DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
-local.properties
+Thumbs.db
+
+# Kotlin / Java / Build artifacts
+*.class
+*.apk
+*.aar
+*.dex
+
