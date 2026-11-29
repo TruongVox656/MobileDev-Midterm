@@ -143,8 +143,7 @@ Khi người dùng chạm vào màn hình tại điểm $(x_{touch}, y_{touch})$
 
 ## 9. Đường Dẫn Video Minh Họa
 
-- **Video Demo (YouTube/Drive):** *(Điền đường dẫn video minh họa chức năng tại đây)*  
-  *(Thời lượng 01–05 phút thể hiện đầy đủ Pan, Pinch-to-Zoom, Chạm chọn ghế, Bộ lọc, Reset View, Bottom Sheet đồng bộ 2 chiều và xoay màn hình)*
+- **Google Drive Video Link:** [Link Video Minh Họa Ứng Dụng (Google Drive)](https://drive.google.com/drive/folders/1K9eM4swjxfOpMcfC196fbO5cpiHZkyY8?usp=drive_link)  
 
 ---
 
@@ -164,3 +163,4 @@ Khi người dùng chạm vào màn hình tại điểm $(x_{touch}, y_{touch})$
 | Gemini 3.6 Flash | Sửa lỗi khi chạm chọn 1 ghế làm ma trận thu phóng (Zoom/Pan) tự động reset về trạng thái ban đầu. | Phân tích nguyên nhân do hàm `setCinemaHall` liên tục gọi `autoCenterContent()` khi `LiveData` cập nhật; đề xuất chỉ kích hoạt `autoCenterContent()` ở lần nạp sơ đồ đầu tiên. | Kiểm thử thực tế tương tác chạm ghế khi đang Zoom in/Pan: xác nhận góc nhìn và tỷ lệ Zoom hiện tại của người dùng được giữ nguyên 100%, không còn bị giật nhảy hay reset vị trí. |
 | Gemini 3.6 Flash | Sửa lỗi ở chế độ màn hình ngang (Landscape), khi mở Bottom Sheet danh sách ghế đã chọn bị thu gọn không hiển thị trực tiếp. | Phân tích nguyên nhân do giới hạn chiều cao viewport màn hình ngang; đề xuất ghi đè `onStart()` trong `SeatBottomSheetDialogFragment` ép trạng thái `BottomSheetBehavior.STATE_EXPANDED` và bật `setSkipCollapsed(true)`. | Kiểm thử trên màn hình ngang: xác nhận Bottom Sheet tự động mở rộng hiển thị đầy đủ danh sách ghế chọn ngay lập tức mà không cần thao tác vuốt kéo thủ công. |
 | Gemini 3.6 Flash | Gợi ý tối ưu trải nghiệm phản hồi tương tác, loại bỏ các thông báo Toast tạm thời khi chọn hoặc bỏ chọn ghế. | Đề xuất tối ưu `setOnSeatClickListener` trong `MainActivity`, loại bỏ các lệnh `Toast.makeText` để tập trung phản hồi trực quan trên CanvasView và thanh tóm tắt BottomBar. | Kiểm thử phản hồi chọn ghế: xác nhận màu sắc ghế trên Canvas và danh sách tóm tắt cập nhật mượt mà theo thời gian thực mà không bị gián đoạn bởi các thông báo Toast. |
+| Gemini 3.6 Flash | Nhờ AI rà soát toàn bộ dự án và so sánh với danh mục kiểm tra (Checklist) trong đề bài. | Thực hiện kiểm tra, rà soát đối chiếu từng tiêu chí trong đề bài (Canvas, Pan/Zoom, Hit-testing, Legend, Filter, Bottom Sheet đồng bộ 2 chiều, xoay màn hình) và xuất Báo cáo rà soát dự án (Project Audit Report). | Đánh giá độc lập kết quả rà soát, đối chiếu lại toàn bộ 12 mục kiểm tra trong danh mục nộp bài (Section 8 Checklist), xác nhận ứng dụng đạt 100% yêu cầu đề thi và hoàn thiện tài liệu báo cáo. |
