@@ -15,17 +15,19 @@ public class HitTestHelper {
      * và kiểm tra xem vị trí chạm có nằm trong bounds của ghế nào không
      */
     public static Seat findSeatAtPoint(float screenX, float screenY, Matrix invertedMatrix, List<Seat> seats) {
+        if (seats == null || invertedMatrix == null) {
+            return null;
+        }
+
         float[] points = new float[]{screenX, screenY};
         invertedMatrix.mapPoints(points);
         float worldX = points[0];
         float worldY = points[1];
 
-        if (seats != null) {
-            for (Seat seat : seats) {
-                RectF bounds = seat.getBounds();
-                if (bounds != null && bounds.contains(worldX, worldY)) {
-                    return seat;
-                }
+        for (Seat seat : seats) {
+            RectF bounds = seat.getBounds();
+            if (bounds != null && bounds.contains(worldX, worldY)) {
+                return seat;
             }
         }
         return null;

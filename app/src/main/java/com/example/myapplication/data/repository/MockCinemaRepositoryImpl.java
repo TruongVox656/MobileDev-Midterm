@@ -13,9 +13,7 @@ import java.util.List;
 
 /**
  * Triển khai Mock Data khởi tạo sơ đồ rạp phim lưới 13 hàng x 10 cột:
- * - Hàng A - E (5 hàng): Ghế thường (Standard)
- * - Hàng F - L (7 hàng): Ghế VIP (VIP)
- * - Hàng M (Hàng 13 - cuối cùng): Ghế đôi Sweetbox (Sweetbox)
+ * - Màn hình chiếu dời lên cao cách xa hàng ghế A thêm khoảng bằng 1 ô ghế (55f)
  */
 public class MockCinemaRepositoryImpl implements CinemaRepository {
 
@@ -23,24 +21,23 @@ public class MockCinemaRepositoryImpl implements CinemaRepository {
     public CinemaHall getCinemaHallData() {
         String hallName = "Phòng chiếu 01 - Cinema IMAX";
 
-        // 1. Màn hình chiếu
-        ScreenArea screenArea = new ScreenArea("MÀN HÌNH CHIẾU", new RectF(100f, 40f, 750f, 85f));
+        // 1. Màn hình chiếu (Nằm ở vị trí sát trên cùng: top = 15f, bottom = 55f)
+        ScreenArea screenArea = new ScreenArea("MÀN HÌNH CHIẾU", new RectF(60f, 15f, 722f, 55f));
 
-        // 2. Lối đi giữa (Aisle) nằm giữa cột 5 và cột 6
+        // 2. Danh sách Lối đi rỗng (Đã xóa hình vẽ khối lối đi và cửa vào)
         List<AisleArea> aisles = new ArrayList<>();
-        aisles.add(new AisleArea("Lối đi chính", new RectF(395f, 130f, 435f, 950f)));
 
         // 3. Khởi tạo danh sách ghế (Grid 13 hàng x 10 cột)
         List<Seat> seats = new ArrayList<>();
         String[] rowLabels = {"A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L", "M"};
 
         float startX = 60f;
-        float startY = 140f;
-        float seatWidth = 50f;
-        float seatHeight = 50f;
-        float gapX = 12f;
-        float gapY = 16f;
-        float centerAisleWidth = 40f;
+        float startY = 185f; // Dời hàng A xuống 185f để cách xa màn hình chiếu thêm đúng khoảng 1 ô ghế
+        float seatWidth = 55f;
+        float seatHeight = 55f;
+        float gapX = 8f;
+        float gapY = 10f;
+        float gapBetweenCol4And5 = 40f; // Khoảng trống giữa cột 4 và cột 5
 
         for (int r = 0; r < rowLabels.length; r++) {
             String row = rowLabels[r];
@@ -64,8 +61,8 @@ public class MockCinemaRepositoryImpl implements CinemaRepository {
                 // Hàng M (Hàng 13 cuối cùng): 5 ghế đôi ghép các cặp cột (M1-M2, M3-M4, M5-M6, M7-M8, M9-M10)
                 int col = 1;
                 while (col <= 10) {
-                    float left = calculateSeatX(col, startX, seatWidth, gapX, centerAisleWidth);
-                    float right = calculateSeatX(col + 1, startX, seatWidth, gapX, centerAisleWidth) + seatWidth;
+                    float left = calculateSeatX(col, startX, seatWidth, gapX, gapBetweenCol4And5);
+                    float right = calculateSeatX(col + 1, startX, seatWidth, gapX, gapBetweenCol4And5) + seatWidth;
                     RectF bounds = new RectF(left, top, right, bottom);
                     String seatId = row + col + "-" + row + (col + 1);
                     SeatStatus status = getMockStatus(row, col);
@@ -75,7 +72,7 @@ public class MockCinemaRepositoryImpl implements CinemaRepository {
             } else {
                 // Hàng A - L: 10 ghế đơn mỗi hàng
                 for (int c = 1; c <= 10; c++) {
-                    float left = calculateSeatX(c, startX, seatWidth, gapX, centerAisleWidth);
+                    float left = calculateSeatX(c, startX, seatWidth, gapX, gapBetweenCol4And5);
                     float right = left + seatWidth;
                     RectF bounds = new RectF(left, top, right, bottom);
                     String seatId = row + c;
@@ -89,12 +86,12 @@ public class MockCinemaRepositoryImpl implements CinemaRepository {
     }
 
     /**
-     * Tính toán tọa độ X của ghế có xét đến lối đi trung tâm giữa cột 5 và cột 6
+     * Tính toán tọa độ X của ghế có giữ khoảng hở khoảng trống giữa cột 4 và cột 5
      */
-    private float calculateSeatX(int colIndex, float startX, float seatWidth, float gapX, float centerAisleWidth) {
+    private float calculateSeatX(int colIndex, float startX, float seatWidth, float gapX, float gapBetweenCol4And5) {
         float x = startX + (colIndex - 1) * (seatWidth + gapX);
-        if (colIndex > 5) {
-            x += centerAisleWidth; // Cộng thêm độ rộng lối đi ở giữa
+        if (colIndex > 4) {
+            x += gapBetweenCol4And5; // Cộng khoảng hở giữa cột 4 và cột 5
         }
         return x;
     }
