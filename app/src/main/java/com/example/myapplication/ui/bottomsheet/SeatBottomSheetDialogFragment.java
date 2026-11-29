@@ -1,5 +1,6 @@
 package com.example.myapplication.ui.bottomsheet;
 
+import android.app.Dialog;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.LayoutInflater;
@@ -14,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.myapplication.R;
 import com.example.myapplication.data.model.Seat;
 import com.example.myapplication.ui.viewmodel.CinemaViewModel;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
 import com.google.android.material.button.MaterialButton;
 import java.util.ArrayList;
@@ -31,6 +33,20 @@ public class SeatBottomSheetDialogFragment extends BottomSheetDialogFragment {
     private TextView tvSelectedCount;
     private TextView tvSelectedSeatsSummary;
     private MaterialButton btnClearAllSeats;
+
+    @Override
+    public void onStart() {
+        super.onStart();
+        Dialog dialog = getDialog();
+        if (dialog != null) {
+            View bottomSheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
+            if (bottomSheet != null) {
+                BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheet);
+                behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
+                behavior.setSkipCollapsed(true);
+            }
+        }
+    }
 
     @Nullable
     @Override

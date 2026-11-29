@@ -2,4 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="primary_black">#0F172A</color>
+    <color name="secondary_slate">#475569</color>
+    <color name="surface_light">#F8F9FA</color>
 </resources>

@@ -48,7 +48,7 @@
                 android:text="Chưa chọn ghế nào"
                 android:textSize="14sp"
                 android:textColor="#64748B"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:ellipsize="end" />
 
         </LinearLayout>
@@ -85,6 +85,7 @@
         android:id="@+id/rvSelectedSeats"
         android:layout_width="match_parent"
         android:layout_height="220dp"
+        android:minHeight="160dp"
         android:scrollbars="vertical" />
 
 </LinearLayout>

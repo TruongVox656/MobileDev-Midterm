@@ -80,20 +80,16 @@ public class MainActivity extends AppCompatActivity {
         // 4. Lắng nghe danh sách ghế đang chọn (Đồng bộ 2 chiều)
         cinemaViewModel.getSelectedSeatsLiveData().observe(this, this::updateSelectedSummaryBar);
 
-        // 5. Thiết lập sự kiện chạm chọn ghế trên Canvas
+        // 5. Thiết lập sự kiện chạm chọn ghế trên Canvas (Phản hồi trực quan trên Canvas & Bottom Bar, không dùng Toast)
         cinemaCanvasView.setOnSeatClickListener(seat -> {
-            if (seat.getStatus() == SeatStatus.AVAILABLE) {
+            if (seat.getStatus() == SeatStatus.AVAILABLE || seat.getStatus() == SeatStatus.SELECTED) {
                 cinemaViewModel.toggleSeatSelection(seat);
-                Toast.makeText(this, "Đã chọn ghế: " + seat.getId(), Toast.LENGTH_SHORT).show();
-            } else if (seat.getStatus() == SeatStatus.SELECTED) {
-                cinemaViewModel.toggleSeatSelection(seat);
-                Toast.makeText(this, "Đã bỏ chọn ghế: " + seat.getId(), Toast.LENGTH_SHORT).show();
             }
         });
 
-        // 6. Xử lý ChipGroup Bộ Lọc
+        // 6. Xử lý ChipGroup Bộ Lọc (3 loại ghế: Thường, VIP, Đôi)
         chipGroupFilter.setOnCheckedStateChangeListener((group, checkedIds) -> {
-            if (checkedIds.isEmpty() || checkedIds.contains(R.id.chipAll)) {
+            if (checkedIds.isEmpty()) {
                 cinemaViewModel.clearFilter();
             } else if (checkedIds.contains(R.id.chipStandard)) {
                 cinemaViewModel.applyFilter(SeatType.STANDARD, null);
@@ -101,8 +97,6 @@ public class MainActivity extends AppCompatActivity {
                 cinemaViewModel.applyFilter(SeatType.VIP, null);
             } else if (checkedIds.contains(R.id.chipSweetbox)) {
                 cinemaViewModel.applyFilter(SeatType.SWEETBOX, null);
-            } else if (checkedIds.contains(R.id.chipUnavailable)) {
-                cinemaViewModel.applyFilter(null, SeatStatus.UNAVAILABLE);
             }
         });
 

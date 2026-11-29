@@ -82,10 +82,10 @@ public class SelectedSeatAdapter extends RecyclerView.Adapter<SelectedSeatAdapte
 
             if (seat.getType() == SeatType.VIP) {
                 typeStr = "Loại: Ghế VIP";
-                indicatorColor = Color.parseColor("#DC2626");
+                indicatorColor = Color.parseColor("#F97316");
             } else if (seat.getType() == SeatType.SWEETBOX) {
                 typeStr = "Loại: Ghế Đôi Sweetbox";
-                indicatorColor = Color.parseColor("#EC4899");
+                indicatorColor = Color.parseColor("#FF85A2");
             }
 
             tvSeatType.setText(typeStr);

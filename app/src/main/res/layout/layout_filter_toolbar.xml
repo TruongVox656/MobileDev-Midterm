@@ -16,15 +16,8 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         app:singleLine="true"
-        app:singleSelection="true">
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipAll"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:checked="true"
-            android:text="Tất cả" />
+        app:singleSelection="true"
+        app:selectionRequired="false">
 
         <com.google.android.material.chip.Chip
             android:id="@+id/chipStandard"
@@ -46,13 +39,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Ghế Đôi" />
-
-        <com.google.android.material.chip.Chip
-            android:id="@+id/chipUnavailable"
-            style="@style/Widget.Material3.Chip.Filter"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Đã Đặt" />
 
     </com.google.android.material.chip.ChipGroup>
 </HorizontalScrollView>

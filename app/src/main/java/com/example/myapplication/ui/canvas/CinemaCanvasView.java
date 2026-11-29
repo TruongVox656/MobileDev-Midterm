@@ -20,6 +20,7 @@ import com.example.myapplication.data.model.ScreenArea;
 import com.example.myapplication.data.model.Seat;
 import com.example.myapplication.data.model.SeatStatus;
 import com.example.myapplication.data.model.SeatType;
+import com.example.myapplication.util.Constants;
 import java.util.List;
 
 /**
@@ -202,8 +203,11 @@ public class CinemaCanvasView extends View {
     }
 
     public void setCinemaHall(CinemaHall cinemaHall) {
+        boolean isFirstLoad = (this.cinemaHall == null);
         this.cinemaHall = cinemaHall;
-        autoCenterContent();
+        if (isFirstLoad) {
+            autoCenterContent();
+        }
         invalidate();
     }
 
@@ -215,13 +219,22 @@ public class CinemaCanvasView extends View {
         float contentWidth = 780f;
         float contentHeight = 1120f;
 
-        float scaleX = (w - 60f) / contentWidth;
-        float scaleY = (h - 80f) / contentHeight;
-        float fitScale = Math.min(scaleX, scaleY);
-        fitScale = Math.max(0.8f, Math.min(fitScale, 1.8f));
+        boolean isLandscape = (w > h);
+        float fitScale;
 
-        // Tỷ lệ kích thước chuẩn
-        fitScale = fitScale * 1.08f;
+        if (isLandscape) {
+            // Khi xoay màn hình ngang: Ưu tiên zoom to (1.45x) để đọc rõ nét từng mã ghế (A1, E5, M1-M2)
+            float scaleX = (w - 60f) / contentWidth;
+            fitScale = Math.max(1.45f, scaleX * 1.25f);
+            fitScale = Math.min(fitScale, Constants.MAX_ZOOM_SCALE);
+        } else {
+            // Chế độ dọc: Căn vừa vặn toàn cảnh
+            float scaleX = (w - 60f) / contentWidth;
+            float scaleY = (h - 80f) / contentHeight;
+            fitScale = Math.min(scaleX, scaleY);
+            fitScale = Math.max(0.8f, Math.min(fitScale, 1.8f));
+            fitScale = fitScale * 1.08f;
+        }
 
         float offsetX = (w - contentWidth * fitScale) / 2f;
         float offsetY = Math.max(15f, (h - contentHeight * fitScale) / 2f);
@@ -387,39 +400,48 @@ public class CinemaCanvasView extends View {
     }
 
     /**
-     * Vẽ Bảng chú thích (Legend) ở phía dưới (Đã xóa từ "Ghế", căn chỉnh lề 60f .. 722f)
+     * Vẽ Bảng chú thích (Legend) ở phía dưới (Đã xóa dấu hai chấm ":", luôn giữ độ sáng 100%)
      */
     private void drawLegend(Canvas canvas) {
         float legendY = 1055f;
         float boxSize = 25f;
         float textOffsetY = legendY + 20f;
 
+        // Đảm bảo tất cả các Paint trong Bảng chú thích luôn giữ độ sáng 100% (alpha = 255)
+        paintSeatFillWhite.setAlpha(255);
+        paintSeatStandardBorder.setAlpha(255);
+        paintSeatVipBorder.setAlpha(255);
+        paintSeatSweetboxBorder.setAlpha(255);
+        paintSeatUnavailableBg.setAlpha(255);
+        paintSeatSelectedBg.setAlpha(255);
+        paintLegendText.setAlpha(255);
+
         // 1. Thường (Bên trong Trắng, Viền Xanh Nước - Căn lề 60f)
         tempLegendRect.set(60f, legendY, 60f + boxSize, legendY + boxSize);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatFillWhite);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatStandardBorder);
-        canvas.drawText(": Thường", 88f, textOffsetY, paintLegendText);
+        canvas.drawText("Thường", 92f, textOffsetY, paintLegendText);
 
-        // 2. VIP (Bên trong Trắng, Viền Đỏ)
+        // 2. VIP (Bên trong Trắng, Viền Cam)
         tempLegendRect.set(200f, legendY, 200f + boxSize, legendY + boxSize);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatFillWhite);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatVipBorder);
-        canvas.drawText(": VIP", 228f, textOffsetY, paintLegendText);
+        canvas.drawText("VIP", 232f, textOffsetY, paintLegendText);
 
         // 3. Đôi (Bên trong Trắng, Viền Hồng)
-        tempLegendRect.set(315f, legendY, 315f + boxSize, legendY + boxSize);
+        tempLegendRect.set(300f, legendY, 300f + boxSize, legendY + boxSize);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatFillWhite);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatSweetboxBorder);
-        canvas.drawText(": Đôi", 343f, textOffsetY, paintLegendText);
+        canvas.drawText("Đôi", 332f, textOffsetY, paintLegendText);
 
-        // 4. Đã đặt (Màu Xám Sẫm, KHÔNG viền)
-        tempLegendRect.set(435f, legendY, 435f + boxSize, legendY + boxSize);
+        // 4. Đã đặt (Màu Xám Sẫm, KHÔNG viền - Luôn sáng 100%)
+        tempLegendRect.set(405f, legendY, 405f + boxSize, legendY + boxSize);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatUnavailableBg);
-        canvas.drawText(": Đã đặt", 463f, textOffsetY, paintLegendText);
+        canvas.drawText("Đã đặt", 437f, textOffsetY, paintLegendText);
 
-        // 5. Đang chọn (Full Xanh Lá, KHÔNG viền - Căn lề 722f)
-        tempLegendRect.set(565f, legendY, 565f + boxSize, legendY + boxSize);
+        // 5. Đang chọn (Full Xanh Lá, KHÔNG viền - Luôn sáng 100%)
+        tempLegendRect.set(545f, legendY, 545f + boxSize, legendY + boxSize);
         canvas.drawRoundRect(tempLegendRect, 5f, 5f, paintSeatSelectedBg);
-        canvas.drawText(": Đang chọn", 593f, textOffsetY, paintLegendText);
+        canvas.drawText("Đang chọn", 577f, textOffsetY, paintLegendText);
     }
 }

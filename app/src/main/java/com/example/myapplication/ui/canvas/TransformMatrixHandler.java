@@ -57,7 +57,8 @@ public class TransformMatrixHandler {
     }
 
     /**
-     * Giới hạn phạm vi tịnh tiến để sơ đồ không bị kéo hoàn toàn ra khỏi màn hình
+     * Giới hạn phạm vi tịnh tiến để sơ đồ không bị kéo hoàn toàn ra khỏi màn hình (Viewport Clamping)
+     * Mở rộng biên Y ở màn hình ngang giúp người dùng cuộn xem được hết các hàng ghế dưới cùng và Legend
      */
     public void clampTranslation(float viewWidth, float viewHeight, float contentWidth, float contentHeight) {
         if (viewWidth <= 0 || viewHeight <= 0) return;
@@ -69,11 +70,29 @@ public class TransformMatrixHandler {
         float scaledWidth = contentWidth * currentScale;
         float scaledHeight = contentHeight * currentScale;
 
-        // Giới hạn biên Pan X & Y
-        float minTransX = Math.min(0f, viewWidth - scaledWidth - 100f);
-        float maxTransX = Math.max(100f, viewWidth * 0.4f);
-        float minTransY = Math.min(0f, viewHeight - scaledHeight - 100f);
-        float maxTransY = Math.max(100f, viewHeight * 0.4f);
+        boolean isLandscape = (viewWidth > viewHeight);
+        float marginX = 80f;
+        float marginY = isLandscape ? 220f : 100f; // Mở rộng lề cuộn Y ở chế độ ngang
+
+        float minTransX, maxTransX;
+        if (scaledWidth > viewWidth) {
+            minTransX = viewWidth - scaledWidth - marginX;
+            maxTransX = marginX;
+        } else {
+            float centerX = (viewWidth - scaledWidth) / 2f;
+            minTransX = centerX - marginX;
+            maxTransX = centerX + marginX;
+        }
+
+        float minTransY, maxTransY;
+        if (scaledHeight > viewHeight) {
+            minTransY = viewHeight - scaledHeight - marginY;
+            maxTransY = marginY;
+        } else {
+            float centerY = (viewHeight - scaledHeight) / 2f;
+            minTransY = centerY - marginY;
+            maxTransY = centerY + marginY;
+        }
 
         float clampedX = Math.max(minTransX, Math.min(transX, maxTransX));
         float clampedY = Math.max(minTransY, Math.min(transY, maxTransY));
